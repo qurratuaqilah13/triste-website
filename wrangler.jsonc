@@ -1,9 +1,8 @@
 {
-  "name": "triste-website",
-  "main": "src/index.js",
+  "name": "my-website",
   "compatibility_date": "2026-12-11",
   "assets": {
-    "directory": "./public",
+    "directory": ".",
     "binding": "ASSETS"
   }
 }
