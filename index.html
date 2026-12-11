@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TRISTE | Online Order</title>
+
 <style>
 :root {
   --cream:#f7f0e5;
@@ -12,71 +13,217 @@
   --brown:#38291f;
   --muted:#927f6d;
   --line:#e6d9c9;
+  --green:#27834c;
 }
 * {box-sizing:border-box}
+
 body {
-  margin:0;background:var(--cream);color:var(--brown);
+  margin:0;
+  background:var(--cream);
+  color:var(--brown);
   font-family:Arial,sans-serif;
 }
+
 header {
-  background:var(--brown);color:#fff4e5;
-  text-align:center;padding:38px 15px;
+  background:var(--brown);
+  color:#fff4e5;
+  text-align:center;
+  padding:38px 15px;
 }
-header h1 {font-size:42px;letter-spacing:7px;margin:0 0 10px}
-header p {font-size:11px;letter-spacing:3px;margin:0}
+
+header h1 {
+  font-size:42px;
+  letter-spacing:7px;
+  margin:0 0 10px;
+}
+
+header p {
+  font-size:11px;
+  letter-spacing:3px;
+  margin:0;
+}
+
 .hero {
-  text-align:center;padding:30px 15px;
+  text-align:center;
+  padding:30px 15px;
 }
-.hero h2 {font-family:Georgia,serif;font-size:27px}
-.hero p {color:var(--muted);font-size:13px}
-main {max-width:760px;margin:auto;padding:15px}
-.category {margin:35px 0}
+
+.hero h2 {
+  font-family:Georgia,serif;
+  font-size:27px;
+}
+
+.hero p {
+  color:var(--muted);
+  font-size:13px;
+}
+
+main {
+  max-width:760px;
+  margin:auto;
+  padding:15px;
+}
+
+.category {
+  margin:35px 0;
+}
+
 .category h2 {
-  font-family:Georgia,serif;font-size:24px;
-  border-bottom:1px solid var(--line);padding-bottom:12px;
+  font-family:Georgia,serif;
+  font-size:24px;
+  border-bottom:1px solid var(--line);
+  padding-bottom:12px;
 }
+
 .product {
-  background:var(--white);border-radius:14px;
-  padding:14px;margin:14px 0;
+  background:var(--white);
+  border-radius:14px;
+  padding:14px;
+  margin:14px 0;
   box-shadow:0 3px 12px #38291f0a;
 }
+
 .photo {
-  height:145px;background:#eee3d4;
-  border-radius:10px;display:flex;
-  justify-content:center;align-items:center;
-  color:var(--muted);font-size:12px;
-  overflow:hidden;margin-bottom:13px;
+  height:190px;
+  background:#eee3d4;
+  border-radius:10px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  margin-bottom:13px;
 }
-.photo img {width:100%;height:100%;object-fit:cover}
-.product h3 {margin:5px 0;font-size:17px}
-.price {color:var(--muted);font-size:13px}
-label {display:block;font-size:12px;font-weight:bold;margin:13px 0 6px}
-textarea,input {
-  width:100%;padding:12px;border:1px solid var(--line);
-  border-radius:8px;background:#fffdf8;
-  font:14px Arial;color:var(--brown);
+
+.photo img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
 }
-textarea {resize:vertical;min-height:65px}
+
+.photo.no-image::after {
+  content:"UPLOAD GAMBAR PRODUK";
+  color:var(--muted);
+  font-size:12px;
+  letter-spacing:1px;
+}
+
+.product h3 {
+  margin:5px 0;
+  font-size:17px;
+}
+
+.price {
+  color:var(--muted);
+  font-size:14px;
+  font-weight:bold;
+  margin-top:7px;
+}
+
+label {
+  display:block;
+  font-size:12px;
+  font-weight:bold;
+  margin:13px 0 6px;
+}
+
+textarea,input,select {
+  width:100%;
+  padding:12px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:#fffdf8;
+  font:14px Arial;
+  color:var(--brown);
+}
+
+textarea {
+  resize:vertical;
+  min-height:65px;
+}
+
 .controls {
-  display:flex;align-items:center;gap:15px;margin-top:13px;
+  display:flex;
+  align-items:center;
+  gap:15px;
+  margin-top:13px;
 }
+
 button {
-  border:0;border-radius:8px;padding:10px 15px;
-  background:var(--brown);color:white;
-  font-weight:bold;cursor:pointer;
+  border:0;
+  border-radius:8px;
+  padding:10px 15px;
+  background:var(--brown);
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
 }
-button:disabled {opacity:.4;cursor:not-allowed}
-.qty {font-weight:bold;min-width:20px;text-align:center}
+
+button:disabled {
+  opacity:.4;
+  cursor:not-allowed;
+}
+
+.qty {
+  font-weight:bold;
+  min-width:20px;
+  text-align:center;
+}
+
 .cart {
-  background:var(--brown);color:#fff4e5;
-  padding:22px;border-radius:15px;margin:35px 0;
+  background:var(--brown);
+  color:#fff4e5;
+  padding:22px;
+  border-radius:15px;
+  margin:35px auto;
+  max-width:730px;
 }
-.cart h2 {font-family:Georgia,serif}
-.cart p {font-size:13px;line-height:1.7}
-.cart button {background:#e7d5bd;color:var(--brown);width:100%;padding:15px}
-footer {text-align:center;padding:25px;color:var(--muted);font-size:11px}
+
+.cart h2 {
+  font-family:Georgia,serif;
+}
+
+.cart p {
+  font-size:13px;
+  line-height:1.7;
+}
+
+.cart input {
+  color:var(--brown);
+}
+
+.cart button {
+  background:var(--green);
+  color:white;
+  width:100%;
+  padding:15px;
+  font-size:14px;
+}
+
+.cart-item {
+  border-bottom:1px solid #ffffff30;
+  padding:8px 0;
+}
+
+.total {
+  font-size:19px !important;
+  font-weight:bold;
+}
+
+footer {
+  text-align:center;
+  padding:25px;
+  color:var(--muted);
+  font-size:11px;
+}
+
+@media(max-width:480px) {
+  header h1 {font-size:35px}
+  .photo {height:165px}
+  main {padding:12px}
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -91,16 +238,21 @@ footer {text-align:center;padding:25px;color:var(--muted);font-size:11px}
 
 <main id="menu"></main>
 
-<section class="cart" style="max-width:730px;margin:30px auto">
+<section class="cart">
   <h2>Your Order ♡</h2>
+
   <label for="customer">Customer Name</label>
   <input id="customer" placeholder="Enter your name">
 
-  <div id="orderList"><p>Your cart is empty.</p></div>
+  <div id="orderList">
+    <p>Your cart is empty.</p>
+  </div>
 
-  <p id="total">Total: Price pending</p>
+  <p id="total" class="total">Total: RM 0.00</p>
 
-  <button onclick="checkout()">ORDER VIA WHATSAPP</button>
+  <button onclick="checkout()">
+    ORDER VIA WHATSAPP
+  </button>
 </section>
 
 <footer>
@@ -108,111 +260,277 @@ footer {text-align:center;padding:25px;color:var(--muted);font-size:11px}
 </footer>
 
 <script>
-// MASUKKAN HARGA PRODUK DI SINI KEMUDIAN.
-// null bermaksud harga belum ditetapkan.
 
+// WHATSAPP TRISTE
+const whatsappNumber = "60107026297";
+
+// MENU DAN HARGA PRODUK
 const categories = [
  {
   name:"01 — WAFFLE",
-  customize:true,
   items:[
-   "Waffle Cup",
-   "Waffle Classic",
-   "Waffle Extra Woww",
-   "Waffle Kunafa Series"
+   {
+    id:"waffle-cup",
+    name:"Waffle Cup",
+    image:"images/waffle-cup.jpg",
+    price:2.50,
+    customize:true
+   },
+   {
+    id:"waffle-classic",
+    name:"Waffle Classic",
+    image:"images/waffle-classic.jpg",
+    price:4.50,
+    customize:true
+   },
+   {
+    id:"waffle-extra-wow",
+    name:"Waffle Extra Wow",
+    image:"images/waffle-extra-wow.jpg",
+    price:6.00,
+    customize:true
+   },
+   {
+    id:"waffle-kunafa",
+    name:"Waffle Pistachio Kunafa",
+    image:"images/waffle-kunafa.jpg",
+    customize:true,
+    variants:[
+     {label:"Half",price:4.50},
+     {label:"Full",price:8.00}
+    ]
+   },
+   {
+    id:"waffle-kunafa-classic",
+    name:"Waffle Pistachio Kunafa with 1 Classic Flavour",
+    image:"images/waffle-kunafa-classic.jpg",
+    customize:true,
+    variants:[
+     {label:"Half",price:5.00},
+     {label:"Full",price:9.00}
+    ]
+   }
   ]
  },
  {
   name:"02 — POPIS BITE",
-  customize:true,
-  items:["Small","Big"]
+  items:[
+   {
+    id:"popis-small",
+    name:"Popis Bite Small",
+    image:"images/popis-small.jpg",
+    price:4.00,
+    customize:true
+   },
+   {
+    id:"popis-big",
+    name:"Popis Bite Big",
+    image:"images/popis-big.jpg",
+    price:8.00,
+    customize:true
+   }
+  ]
  },
  {
   name:"03 — JAGUNG",
-  items:["Butter","Sweetie","Creamy Cheese"]
+  items:[
+   {
+    id:"jagung-butter",
+    name:"Butter",
+    image:"images/jagung-butter.jpg",
+    price:3.00
+   },
+   {
+    id:"jagung-sweetie",
+    name:"Sweetie",
+    image:"images/jagung-sweetie.jpg",
+    price:3.50
+   },
+   {
+    id:"jagung-cheese",
+    name:"Creamy & Cheese",
+    image:"images/jagung-cheese.jpg",
+    price:4.00
+   }
+  ]
  },
  {
   name:"04 — DRINKS",
-  items:["Iced Green Tea","Iced Tea"]
+  items:[
+   {
+    id:"iced-green-tea",
+    name:"Iced Green Tea",
+    image:"images/iced-green-tea.jpg",
+    price:3.00
+   },
+   {
+    id:"iced-tea",
+    name:"Iced Tea",
+    image:"images/iced-tea.jpg",
+    price:3.00
+   }
+  ]
  }
 ];
 
-const prices = {
- "Waffle Cup":null,
- "Waffle Classic":null,
- "Waffle Extra Woww":null,
- "Waffle Kunafa Series":null,
- "Small":null,
- "Big":null,
- "Butter":null,
- "Sweetie":null,
- "Creamy Cheese":null,
- "Iced Green Tea":null,
- "Iced Tea":null
-};
-
 let cart = {};
 
+// FORMAT HARGA
+function money(price) {
+ return "RM "+price.toFixed(2);
+}
+
+// DAPATKAN VARIASI PRODUK
+function getVariants(item) {
+ return item.variants || [
+  {label:"",price:item.price}
+ ];
+}
+
+// PAPAR MENU
 function renderMenu() {
  const menu=document.getElementById("menu");
 
- categories.forEach((cat,ci)=>{
-  let section=document.createElement("section");
+ categories.forEach((cat)=>{
+  const section=document.createElement("section");
   section.className="category";
+
   section.innerHTML=`<h2>${cat.name}</h2>`;
 
-  if(cat.customize) {
-   section.innerHTML+=`
-    <div class="product">
-     <h3>Spread & Topping Selection</h3>
-     <div class="photo">ADD SPREAD & TOPPING IMAGE HERE</div>
-     <p class="price">Rujuk gambar untuk pilihan anda.</p>
-    </div>`;
-  }
+  cat.items.forEach((item)=>{
+   const variants=getVariants(item);
+   const hasVariants=variants.length>1;
 
-  cat.items.forEach((name,idx)=>{
-   const key=ci+"-"+idx;
-   const price=prices[name];
    const p=document.createElement("div");
    p.className="product";
 
+   const variantOptions=hasVariants
+    ? `<label>Choose Size</label>
+       <select id="variant-${item.id}"
+       onchange="updateQtyDisplay('${item.id}')">
+       ${variants.map((v,i)=>
+        `<option value="${i}">
+        ${v.label} — ${money(v.price)}
+        </option>`
+       ).join("")}
+       </select>`
+    : "";
+
+   const priceText=hasVariants
+    ? `From ${money(Math.min(...variants.map(v=>v.price)))}`
+    : money(item.price);
+
    p.innerHTML=`
-    <div class="photo">ADD PRODUCT PHOTO HERE</div>
-    <h3>${name}</h3>
-    <div class="price">${
-      price===null?"Price to be updated":"RM "+price.toFixed(2)
-    }</div>
-    ${cat.customize?`
+    <div class="photo">
+     <img src="${item.image}"
+      alt="${item.name}"
+      onerror="this.style.display='none';
+      this.parentElement.classList.add('no-image')">
+    </div>
+
+    <h3>${item.name}</h3>
+
+    <div class="price">${priceText}</div>
+
+    ${variantOptions}
+
+    ${item.customize?`
      <label>Spread & Topping Choice</label>
-     <textarea id="note-${key}"
-      placeholder="Contoh: Chocolate + Oreo + Almond"></textarea>
+     <textarea
+      id="note-${item.id}"
+      placeholder="Contoh: Chocolate + Oreo + Almond"
+      oninput="updateCart()"></textarea>
     `:""}
+
     <div class="controls">
-     <button onclick="changeQty('${key}','${name}',-1,${cat.customize})">−</button>
-     <span class="qty" id="qty-${key}">0</span>
-     <button onclick="changeQty('${key}','${name}',1,${cat.customize})">+</button>
+     <button onclick="changeQty('${item.id}',-1)">−</button>
+
+     <span class="qty" id="qty-${item.id}-0">0</span>
+
+     ${variants.length>1?
+      variants.slice(1).map((v,i)=>
+       `<span class="qty" id="qty-${item.id}-${i+1}"
+       style="display:none">0</span>`
+      ).join(""):""}
+
+     <button onclick="changeQty('${item.id}',1)">+</button>
     </div>
    `;
+
    section.appendChild(p);
   });
+
   menu.appendChild(section);
  });
 }
 
-function changeQty(key,name,amount,customize) {
+// CARI PRODUK
+function findProduct(id) {
+ for(const category of categories) {
+  const item=category.items.find(p=>p.id===id);
+  if(item) return item;
+ }
+ return null;
+}
+
+// VARIASI YANG DIPILIH
+function selectedVariant(item) {
+ const select=document.getElementById("variant-"+item.id);
+ const variants=getVariants(item);
+ const index=select?Number(select.value):0;
+ return {variant:variants[index],index};
+}
+
+// TAMBAH / TOLAK KUANTITI
+function changeQty(id,amount) {
+ const item=findProduct(id);
+ const selected=selectedVariant(item);
+
+ const variant=selected.variant;
+ const index=selected.index;
+ const key=id+"-"+index;
+
  const old=cart[key]?.qty||0;
  const qty=Math.max(0,old+amount);
- const note=customize?
-  document.getElementById("note-"+key).value:
-  "";
 
- if(qty===0) delete cart[key];
- else cart[key]={name,qty,note};
+ const note=item.customize
+  ? document.getElementById("note-"+id).value.trim()
+  : "";
 
- document.getElementById("qty-"+key).textContent=qty;
+ if(qty===0) {
+  delete cart[key];
+ } else {
+  cart[key]={
+   id:id,
+   name:item.name,
+   variant:variant.label,
+   price:variant.price,
+   qty:qty,
+   note:note
+  };
+ }
+
+ updateQtyDisplay(id);
  updateCart();
 }
 
+// KEMASKINI PAPARAN KUANTITI
+function updateQtyDisplay(id) {
+ const item=findProduct(id);
+ const variants=getVariants(item);
+
+ variants.forEach((variant,index)=>{
+  const key=id+"-"+index;
+  const el=document.getElementById("qty-"+key);
+
+  if(el) {
+   el.textContent=cart[key]?.qty||0;
+   el.style.display="inline";
+  }
+ });
+}
+
+// KEMASKINI CART DAN JUMLAH
 function updateCart() {
  const list=document.getElementById("orderList");
  const entries=Object.values(cart);
@@ -220,67 +538,94 @@ function updateCart() {
  if(!entries.length) {
   list.innerHTML="<p>Your cart is empty.</p>";
  } else {
+
+  entries.forEach(item=>{
+   const product=findProduct(item.id);
+
+   if(product.customize) {
+    item.note=document.getElementById(
+     "note-"+item.id
+    ).value.trim();
+   }
+  });
+
   list.innerHTML=entries.map(item=>`
-   <p><b>${item.name}</b> × ${item.qty}
-   ${item.note?"<br>Choice: "+escapeHTML(item.note):""}</p>
+   <div class="cart-item">
+    <b>${escapeHTML(item.name)}</b>
+    ${item.variant?"("+escapeHTML(item.variant)+")":""}
+    × ${item.qty}
+    <br>
+    ${money(item.price*item.qty)}
+    ${item.note?
+     `<br>Choice: ${escapeHTML(item.note)}`:""}
+   </div>
   `).join("");
  }
 
  const total=entries.reduce((sum,item)=>{
-  return sum+(prices[item.name]||0)*item.qty;
+  return sum+item.price*item.qty;
  },0);
 
- const hasPrice=entries.every(item=>prices[item.name]!==null);
  document.getElementById("total").textContent=
-  hasPrice?"Total: RM "+total.toFixed(2):
-  "Total: Price pending";
+  "Total: "+money(total);
 }
 
+// ELAK TEKS PELANGGAN MENJADI HTML
 function escapeHTML(s) {
- return s.replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",
-  '"':"&quot;","'":"&#39;"
+ return String(s).replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
  }[c]));
 }
 
+// CHECKOUT WHATSAPP
 function checkout() {
  const name=document.getElementById("customer").value.trim();
  const entries=Object.values(cart);
 
- if(!name) return alert("Please enter your name.");
- if(!entries.length) return alert("Please select a menu.");
-
- const lines=entries.map(item=>
-  `${item.name} x ${item.qty}`+
-  (item.note?`\nSpread/Topping: ${item.note}`:"")
- );
-
- const hasPrice=entries.every(item=>prices[item.name]!==null);
- const total=entries.reduce((sum,item)=>
-  sum+(prices[item.name]||0)*item.qty,0);
-
- const message=
-  `TRISTE ORDER\nName: ${name}\n\n`+
-  lines.join("\n\n")+
-  (hasPrice?`\n\nTotal: RM ${total.toFixed(2)}`:
-   "\n\nTotal: Price pending");
-
- // GANTIKAN NOMBOR DI BAWAH DENGAN NOMBOR WS TRISTE.
- const whatsappNumber="";
-
- if(!/^[0-9]{10,15}$/.test(whatsappNumber)) {
-  alert("WhatsApp number belum dimasukkan. Sila kemaskini nombor dahulu.");
+ if(!name) {
+  alert("Please enter your name.");
   return;
  }
 
- window.open(
-  "https://wa.me/"+whatsappNumber+
-  "?text="+encodeURIComponent(message),
-  "_blank"
+ if(!entries.length) {
+  alert("Please select a menu.");
+  return;
+ }
+
+ const lines=entries.map(item=>
+  `${item.name}`+
+  (item.variant?" ("+item.variant+")":"")+
+  ` x ${item.qty}`+
+  ` - ${money(item.price*item.qty)}`+
+  (item.note?
+   `\nSpread/Topping: ${item.note}`:"")
  );
+
+ const total=entries.reduce((sum,item)=>
+  sum+item.price*item.qty,0
+ );
+
+ const message=
+  `TRISTE ORDER ♡\n`+
+  `Customer Name: ${name}\n\n`+
+  lines.join("\n\n")+
+  `\n\nTOTAL: ${money(total)}`+
+  `\n\nThank you for choosing TRISTE ♡`;
+
+ const url=
+  "https://wa.me/"+whatsappNumber+
+  "?text="+encodeURIComponent(message);
+
+ window.open(url,"_blank");
 }
 
 renderMenu();
+
 </script>
+
 </body>
 </html>
